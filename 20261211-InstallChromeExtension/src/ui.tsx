@@ -2,6 +2,7 @@
 import React from "react";
 import { Easing, Img, interpolate, spring, staticFile, useVideoConfig } from "remotion";
 import { COLORS, accentText, headline, montserrat } from "./brand";
+import { SquareMode } from "./layout";
 
 export const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 export const SYS = `-apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif`;
@@ -31,7 +32,9 @@ export const StepHeader: React.FC<{
   words: { text: string; accent?: boolean }[];
 }> = ({ frame, step, words }) => {
   const { fps } = useVideoConfig();
+  const square = React.useContext(SquareMode);
   const lab = spring({ frame: frame - 2, fps, config: { damping: 200 } });
+  if (square) return null;
   return (
     <div style={{ position: "absolute", left: WIN.x, top: 58, right: 0 }}>
       <div

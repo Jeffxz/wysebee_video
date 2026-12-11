@@ -3,9 +3,12 @@
 import React from "react";
 import { AbsoluteFill } from "remotion";
 import { COLORS } from "./brand";
+import { SquareMode } from "./layout";
 
 export const Background: React.FC<{ frame: number }> = ({ frame }) => {
+  const square = React.useContext(SquareMode);
   const drift = Math.sin(frame / 40) * 30;
+  if (square) return null;
   return (
     <AbsoluteFill style={{ backgroundColor: COLORS.bg }}>
       <AbsoluteFill
