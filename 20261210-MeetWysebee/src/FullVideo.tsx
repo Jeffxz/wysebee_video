@@ -46,10 +46,11 @@ const VO = Object.entries(NARRATION).flatMap(([scene, lines]) =>
   }),
 );
 
-// Music: original track from scripts/make-music.mjs, arranged to the scene timings above.
-// Kept low overall and ducked further while the narrator speaks.
-const MUSIC_BED = 0.3;
-const MUSIC_UNDER_VOICE = 0.14;
+// Music: "Gentle Demo Drift" (public/music.wav), 66 s, the length of the video.
+// Kept low overall and ducked further while the narrator speaks. It is about 2.3 dB
+// quieter than the earlier generated track, so these levels are raised to match.
+const MUSIC_BED = 0.39;
+const MUSIC_UNDER_VOICE = 0.18;
 const DUCK_RAMP = 8; // frames
 const VOICE_VOLUME = 1;
 // Master gain on everything (≈ +2.8 dB): brings the mix to about -16 LUFS, a common
